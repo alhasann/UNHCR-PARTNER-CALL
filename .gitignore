@@ -1,0 +1,9 @@
+# Local / heavy media
+*.mkv
+debug.log
+_check-i18n.js
+.DS_Store
+Thumbs.db
+
+# Source draft (content already ported into index + i18n)
+UNHCR_IHH_Analysis_2027_2029.html
