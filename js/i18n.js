@@ -36,6 +36,7 @@ window.UNHCR_I18N = {
       "video.title": "فهم الدعوة، ملاءمة IHH، والقرار المشروط",
       "video.sub": "ملخص مرئي لدعوة اختيار الشركاء المنفذين 2027–2029 — حماية الطفل وGBV في تركيا",
       "video.watch": "شاهد الملخص",
+      "video.download": "تحميل الفيديو",
       "video.pipLabel": "وضع مصغّر",
       "video.pipClose": "إرجاع الفيديو إلى مكانه",
 
@@ -160,6 +161,7 @@ window.UNHCR_I18N = {
       "video.title": "Çağrıyı anlamak, IHH uyumu ve koşullu karar",
       "video.sub": "2027–2029 uygulayıcı ortak seçim çağrısının görsel özeti — Türkiye'de çocuk koruma ve GBV",
       "video.watch": "Özeti izle",
+      "video.download": "Videoyu indir",
       "video.pipLabel": "Küçük oynatıcı",
       "video.pipClose": "Videoyu yerine döndür",
 
