@@ -14,7 +14,7 @@ https://alhasann.github.io/UNHCR-PARTNER-CALL/
 
 - Bilingual **AR / TR** UI (language switch + RTL/LTR)
 - Sticky section navigation
-- Top **HTML5 video** briefing (`media/overview.mp4`) in a YouTube-style stage
+- Top **HTML5 video** briefing (`video.mp4`) in a YouTube-style stage
 - Open Graph / Twitter metadata titled **UNHCR PARTNERSHIP CALL** for link previews
 - UNHCR blue palette with IHH accent
 

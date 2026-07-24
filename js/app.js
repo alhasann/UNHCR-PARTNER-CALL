@@ -177,6 +177,15 @@
     });
   }
 
+  function initProjectLinks() {
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("a.id[href*='portal.ihh.org.tr/crea/project/project/detail/']");
+      if (!a) return;
+      e.preventDefault();
+      window.open(a.href, "_blank", "noopener,noreferrer");
+    });
+  }
+
   function init() {
     var switcher = document.querySelector("[data-lang-switch]");
     if (switcher) {
@@ -190,6 +199,7 @@
     applyLanguage(getStoredLang());
     initNav();
     initVideo();
+    initProjectLinks();
   }
 
   if (document.readyState === "loading") {
