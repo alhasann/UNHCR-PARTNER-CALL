@@ -202,13 +202,62 @@ html[dir="rtl"] .nav-link.active{box-shadow:inset -3px 0 0 var(--p)}
   background:#000;aspect-ratio:16 / 9;
   box-shadow:0 12px 40px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.12);
 }
+.video-frame.is-empty{
+  background:linear-gradient(145deg,#0a1c2e,#123a5c);
+}
+.video-frame.is-empty::after{
+  content:attr(data-pip-hint);
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.72);font-size:13px;font-weight:700;padding:16px;text-align:center;
+  pointer-events:none;
+}
 .video-frame video{
   width:100%;height:100%;display:block;object-fit:contain;background:#000;
-  vertical-align:middle;
 }
 .video-frame-ring{
   pointer-events:none;position:absolute;inset:0;border-radius:14px;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.15),inset 0 0 40px rgba(0,114,188,.15);
+}
+
+/* —— Scroll PiP floating player —— */
+.video-pip{
+  position:fixed;z-index:240;
+  bottom:max(16px, env(safe-area-inset-bottom));
+  inset-inline-end:max(16px, env(safe-area-inset-right));
+  width:min(360px, calc(100vw - 28px));
+  border-radius:16px;overflow:hidden;
+  background:#001526;
+  box-shadow:0 18px 48px rgba(0,30,60,.45),0 0 0 1px rgba(255,255,255,.14);
+  animation:pipIn .28s ease-out;
+}
+.video-pip[hidden]{display:none !important}
+@keyframes pipIn{
+  from{opacity:0;transform:translateY(18px) scale(.94)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.video-pip-chrome{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 10px;background:linear-gradient(180deg,#00385f,#002844);
+  color:#fff;
+}
+.video-pip-label{
+  font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+  opacity:.9;
+}
+.video-pip-close{
+  width:32px;height:32px;border:0;border-radius:10px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.12);color:#fff;
+  transition:background .15s;
+}
+.video-pip-close:hover{background:rgba(255,255,255,.22)}
+.video-pip-mount{aspect-ratio:16 / 9;background:#000}
+.video-pip-mount video{
+  width:100%;height:100%;display:block;object-fit:contain;background:#000;
+}
+@media(max-width:640px){
+  .video-pip{width:min(280px, calc(100vw - 20px));border-radius:14px}
+  .video-pip-chrome{padding:6px 8px}
 }
 .video-caption{
   margin-top:12px;display:flex;align-items:flex-start;justify-content:space-between;

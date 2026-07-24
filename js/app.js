@@ -150,7 +150,16 @@
   function initVideo() {
     var video = document.getElementById("briefing-video");
     var playBtn = document.getElementById("video-play-btn");
-    if (!video) return;
+    var frame = document.getElementById("video-frame");
+    var pip = document.getElementById("video-pip");
+    var pipMount = document.getElementById("video-pip-mount");
+    var pipClose = document.getElementById("video-pip-close");
+    if (!video || !frame || !pip || !pipMount) return;
+
+    var pipActive = false;
+    var stageVisible = true;
+    var userDismissed = false;
+    var ring = frame.querySelector(".video-frame-ring");
 
     function playFromStart() {
       try {
@@ -162,19 +171,103 @@
       }
     }
 
+    function shouldPip() {
+      if (userDismissed) return false;
+      if (stageVisible) return false;
+      if (video.ended) return false;
+      // PiP only after the user has started watching
+      return !video.paused || video.currentTime > 0.2;
+    }
+
+    function enterPip() {
+      if (pipActive) return;
+      pipActive = true;
+      pip.hidden = false;
+      pipMount.appendChild(video);
+      frame.classList.add("is-empty");
+      frame.setAttribute("data-pip-hint", t(getStoredLang(), "video.pipLabel"));
+      if (ring) ring.style.display = "none";
+      document.body.classList.add("is-video-pip");
+    }
+
+    function exitPip() {
+      if (!pipActive) return;
+      pipActive = false;
+      pip.hidden = true;
+      if (ring) {
+        frame.insertBefore(video, ring);
+        ring.style.display = "";
+      } else {
+        frame.appendChild(video);
+      }
+      frame.classList.remove("is-empty");
+      frame.removeAttribute("data-pip-hint");
+      document.body.classList.remove("is-video-pip");
+    }
+
+    function syncPip() {
+      if (shouldPip()) enterPip();
+      else exitPip();
+    }
+
     if (playBtn) {
       playBtn.addEventListener("click", function () {
+        userDismissed = false;
         playFromStart();
         video.focus();
       });
     }
 
+    if (pipClose) {
+      pipClose.addEventListener("click", function () {
+        userDismissed = true;
+        exitPip();
+        try {
+          video.pause();
+        } catch (e) { /* ignore */ }
+      });
+    }
+
     video.addEventListener("play", function () {
+      userDismissed = false;
       if (playBtn) playBtn.setAttribute("aria-pressed", "true");
+      syncPip();
     });
     video.addEventListener("pause", function () {
       if (playBtn) playBtn.setAttribute("aria-pressed", "false");
+      // keep floating while paused mid-watch if stage is off-screen
+      syncPip();
     });
+    video.addEventListener("ended", function () {
+      exitPip();
+    });
+
+    document.addEventListener("unhcr:langchange", function () {
+      if (pipActive) {
+        frame.setAttribute("data-pip-hint", t(getStoredLang(), "video.pipLabel"));
+      }
+      if (pipClose) {
+        pipClose.setAttribute("aria-label", t(getStoredLang(), "video.pipClose"));
+      }
+    });
+
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          var entry = entries[0];
+          if (!entry) return;
+          stageVisible = entry.isIntersecting && entry.intersectionRatio > 0.18;
+          if (stageVisible) userDismissed = false;
+          syncPip();
+        },
+        {
+          root: null,
+          threshold: [0, 0.18, 0.35, 0.6],
+          rootMargin: "-64px 0px 0px 0px"
+        }
+      );
+      observer.observe(frame);
+    }
   }
 
   function initProjectLinks() {
